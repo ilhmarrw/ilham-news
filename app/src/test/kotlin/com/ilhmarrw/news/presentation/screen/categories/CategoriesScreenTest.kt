@@ -34,6 +34,7 @@ class CategoriesScreenTest {
     var clicked: Category? = null
     compose.setContent { CategoriesScreen(onCategoryClick = { clicked = it }) }
 
+    compose.onNodeWithTag(CATEGORY_GRID_TAG).performScrollToNode(hasText("Technology"))
     compose.onNodeWithText("Technology").performClick()
 
     assertEquals(Category.Technology, clicked)

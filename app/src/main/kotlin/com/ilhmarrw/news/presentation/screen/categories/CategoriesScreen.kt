@@ -3,6 +3,7 @@ package com.ilhmarrw.news.presentation.screen.categories
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
@@ -12,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
@@ -26,10 +28,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Devices
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ilhmarrw.news.R
 import com.ilhmarrw.news.domain.model.Category
 import com.ilhmarrw.news.presentation.common.AppScaffold
+import com.ilhmarrw.news.presentation.theme.AppTheme
 
 const val CATEGORY_GRID_TAG = "category_grid"
 
@@ -37,9 +42,9 @@ const val CATEGORY_GRID_TAG = "category_grid"
 fun CategoriesScreen(onCategoryClick: (Category) -> Unit) {
   AppScaffold(title = stringResource(R.string.app_name)) { padding ->
     LazyVerticalGrid(
-      columns = GridCells.Fixed(2),
+      columns = GridCells.Adaptive(minSize = 160.dp),
       modifier = Modifier.fillMaxSize().padding(padding).testTag(CATEGORY_GRID_TAG),
-      contentPadding = PaddingValues(16.dp),
+      contentPadding = PaddingValues(8.dp),
       horizontalArrangement = Arrangement.spacedBy(12.dp),
       verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -73,6 +78,19 @@ private fun CategoryCard(category: Category, onClick: () -> Unit) {
       Text(stringResource(category.labelRes), style = MaterialTheme.typography.titleMedium)
     }
   }
+}
+
+@Preview(showSystemUi = true)
+@Preview(showSystemUi = true, device = Devices.TABLET)
+@Composable
+private fun CategoriesScreenPreview() {
+  AppTheme { CategoriesScreen(onCategoryClick = {}) }
+}
+
+@Preview
+@Composable
+private fun CategoryCardPreview() {
+  AppTheme { Box(Modifier.width(180.dp)) { CategoryCard(Category.Technology, onClick = {}) } }
 }
 
 @get:DrawableRes
