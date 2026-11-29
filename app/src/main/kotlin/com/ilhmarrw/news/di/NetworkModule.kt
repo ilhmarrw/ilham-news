@@ -1,7 +1,7 @@
 package com.ilhmarrw.news.di
 
 import com.ilhmarrw.news.BuildConfig
-import com.ilhmarrw.news.data.remote.ItemApi
+import com.ilhmarrw.news.data.remote.NewsApi
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -14,7 +14,8 @@ import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
 
-private const val BASE_URL = "https://jsonplaceholder.typicode.com/"
+private const val BASE_URL = "https://newsapi.org/"
+private const val API_KEY_HEADER = "X-Api-Key"
 
 private val json = Json { ignoreUnknownKeys = true }
 
@@ -24,9 +25,17 @@ object NetworkModule {
   @Provides
   @Singleton
   fun provideOkHttpClient(): OkHttpClient = OkHttpClient.Builder()
+    .addInterceptor { chain ->
+      chain.proceed(chain.request().newBuilder().header(API_KEY_HEADER, BuildConfig.NEWS_API_KEY).build())
+    }
     .apply {
       if (BuildConfig.DEBUG) {
-        addInterceptor(HttpLoggingInterceptor().apply { level = HttpLoggingInterceptor.Level.BODY })
+        addInterceptor(
+          HttpLoggingInterceptor().apply {
+            level = HttpLoggingInterceptor.Level.BODY
+            redactHeader(API_KEY_HEADER)
+          }
+        )
       }
     }
     .build()
@@ -41,5 +50,5 @@ object NetworkModule {
 
   @Provides
   @Singleton
-  fun provideItemApi(retrofit: Retrofit): ItemApi = retrofit.create(ItemApi::class.java)
+  fun provideNewsApi(retrofit: Retrofit): NewsApi = retrofit.create(NewsApi::class.java)
 }

@@ -1,20 +1,24 @@
 package com.ilhmarrw.news
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
-import com.ilhmarrw.news.ui.main.MainScreen
 import kotlinx.serialization.Serializable
 
-@Serializable data object Main : NavKey
+@Serializable data object CategoriesRoute : NavKey
 
 @Composable
 fun MainNavigation() {
-  val backStack = rememberNavBackStack(Main)
+  val backStack = rememberNavBackStack(CategoriesRoute)
 
   NavDisplay(
     backStack = backStack,
@@ -25,6 +29,11 @@ fun MainNavigation() {
         rememberSaveableStateHolderNavEntryDecorator(),
         rememberViewModelStoreNavEntryDecorator(),
       ),
-    entryProvider = entryProvider { entry<Main> { MainScreen() } },
+    entryProvider =
+      entryProvider {
+        entry<CategoriesRoute> {
+          Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Text("Categories") }
+        }
+      },
   )
 }
