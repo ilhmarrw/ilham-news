@@ -144,7 +144,14 @@ class ArticlesRemoteMediatorTest {
 
     assertEquals(listOf("full"), urls(query = ""))
     assertEquals(listOf("ai-story"), urls(query = "ai"))
-    assertEquals("ai", api.articleCalls.single().query)
+    assertEquals("ai*", api.articleCalls.single().query)
+  }
+
+  @Test
+  fun queryEndingInAQuoteIsSentAsTyped() = runTest {
+    mediator(query = "\"kina kaller\"").load(LoadType.REFRESH, emptyState())
+
+    assertEquals("\"kina kaller\"", api.articleCalls.single().query)
   }
 
   @Test

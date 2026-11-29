@@ -46,7 +46,7 @@ class ArticlesRemoteMediator(
       }
 
     return try {
-      val response = api.getArticles(sourceId, query.ifEmpty { null }, page, ARTICLES_PAGE_SIZE)
+      val response = api.getArticles(sourceId, query.toSearchTerm(), page, ARTICLES_PAGE_SIZE)
       val end = response.articles.isEmpty() || page * ARTICLES_PAGE_SIZE >= response.totalResults
       // Positions follow the API's order across pages; skipped articles just leave a gap.
       val articles =
@@ -78,3 +78,9 @@ class ArticlesRemoteMediator(
     }
   }
 }
+
+// NewsAPI matches whole words, so "kalle" misses "kaller". A trailing `*` lets the word being
+// typed match as a prefix; a query ending in a quote or operator is sent as typed.
+// ponytail: `*` is undocumented (works as of 2026-11); drop it if the API starts rejecting it.
+private fun String.toSearchTerm(): String? =
+  ifEmpty { null }?.let { if (it.last().isLetterOrDigit()) "$it*" else it }
