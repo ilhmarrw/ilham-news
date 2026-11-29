@@ -5,7 +5,7 @@ import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
 import androidx.paging.map
-import com.ilhmarrw.news.data.local.SourceDao
+import com.ilhmarrw.news.data.local.dao.SourceDao
 import com.ilhmarrw.news.data.mapper.toDomain
 import com.ilhmarrw.news.data.paging.SourcesRemoteMediator
 import com.ilhmarrw.news.data.remote.NewsApi

@@ -1,14 +1,14 @@
-package com.ilhmarrw.news.data.local
+package com.ilhmarrw.news.data.local.dao
 
 import androidx.paging.PagingSource
 import androidx.room.Dao
-import androidx.room.Insert
-import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Transaction
+import com.ilhmarrw.news.data.local.base.BaseDao
+import com.ilhmarrw.news.data.local.entity.SourceEntity
 
 @Dao
-abstract class SourceDao {
+abstract class SourceDao : BaseDao<SourceEntity>() {
   // SQLite LIKE is case-insensitive for ASCII; the query arrives already normalized.
   @Query(
     """
@@ -31,7 +31,4 @@ abstract class SourceDao {
 
   @Query("DELETE FROM sources WHERE category = :category")
   protected abstract suspend fun deleteCategory(category: String)
-
-  @Insert(onConflict = OnConflictStrategy.REPLACE)
-  protected abstract suspend fun insertAll(sources: List<SourceEntity>)
 }

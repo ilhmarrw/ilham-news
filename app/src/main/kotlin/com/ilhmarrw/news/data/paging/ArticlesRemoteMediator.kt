@@ -4,9 +4,9 @@ import androidx.paging.ExperimentalPagingApi
 import androidx.paging.LoadType
 import androidx.paging.PagingState
 import androidx.paging.RemoteMediator
-import com.ilhmarrw.news.data.local.ArticleDao
-import com.ilhmarrw.news.data.local.ArticleEntity
-import com.ilhmarrw.news.data.local.ArticleRemoteKeyEntity
+import com.ilhmarrw.news.data.local.dao.ArticleDao
+import com.ilhmarrw.news.data.local.entity.ArticleEntity
+import com.ilhmarrw.news.data.local.entity.ArticleRemoteKeyEntity
 import com.ilhmarrw.news.data.mapper.toEntityOrNull
 import com.ilhmarrw.news.data.remote.NewsApi
 import com.ilhmarrw.news.data.remote.toNewsException

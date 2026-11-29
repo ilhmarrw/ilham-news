@@ -11,9 +11,9 @@ import androidx.paging.testing.TestPager
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.ilhmarrw.news.data.FakeNewsApi
-import com.ilhmarrw.news.data.local.ArticleEntity
-import com.ilhmarrw.news.data.local.ArticleRemoteKeyEntity
 import com.ilhmarrw.news.data.local.NewsDatabase
+import com.ilhmarrw.news.data.local.entity.ArticleEntity
+import com.ilhmarrw.news.data.local.entity.ArticleRemoteKeyEntity
 import com.ilhmarrw.news.data.remote.dto.ArticleDto
 import com.ilhmarrw.news.data.remote.dto.ArticlesResponse
 import com.ilhmarrw.news.domain.model.NewsError

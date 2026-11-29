@@ -1,4 +1,4 @@
-package com.ilhmarrw.news.data.local
+package com.ilhmarrw.news.data.local.entity
 
 import androidx.room.Entity
 import androidx.room.Index

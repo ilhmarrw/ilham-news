@@ -1,6 +1,6 @@
 package com.ilhmarrw.news.data.mapper
 
-import com.ilhmarrw.news.data.local.SourceEntity
+import com.ilhmarrw.news.data.local.entity.SourceEntity
 import com.ilhmarrw.news.data.remote.dto.SourceDto
 import com.ilhmarrw.news.domain.model.Source
 

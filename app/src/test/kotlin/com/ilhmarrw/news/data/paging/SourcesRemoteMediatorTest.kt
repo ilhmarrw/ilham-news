@@ -12,7 +12,7 @@ import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.ilhmarrw.news.data.FakeNewsApi
 import com.ilhmarrw.news.data.local.NewsDatabase
-import com.ilhmarrw.news.data.local.SourceEntity
+import com.ilhmarrw.news.data.local.entity.SourceEntity
 import com.ilhmarrw.news.data.remote.dto.SourceDto
 import com.ilhmarrw.news.data.remote.dto.SourcesResponse
 import com.ilhmarrw.news.domain.model.Category

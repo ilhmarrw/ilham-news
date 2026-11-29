@@ -2,9 +2,9 @@ package com.ilhmarrw.news.di
 
 import android.content.Context
 import androidx.room.Room
-import com.ilhmarrw.news.data.local.ArticleDao
 import com.ilhmarrw.news.data.local.NewsDatabase
-import com.ilhmarrw.news.data.local.SourceDao
+import com.ilhmarrw.news.data.local.dao.ArticleDao
+import com.ilhmarrw.news.data.local.dao.SourceDao
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
