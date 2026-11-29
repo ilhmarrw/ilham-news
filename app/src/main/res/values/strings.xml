@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ilham-news</string>
+    <string name="greeting">Hello %1$s!</string>
+    <string name="error_loading">Could not load data</string>
+</resources>
