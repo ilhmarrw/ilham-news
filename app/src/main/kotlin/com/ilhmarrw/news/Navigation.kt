@@ -15,8 +15,8 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.ilhmarrw.news.domain.model.Category
-import com.ilhmarrw.news.presentation.categories.CategoriesScreen
-import com.ilhmarrw.news.presentation.categories.labelRes
+import com.ilhmarrw.news.presentation.screen.categories.CategoriesScreen
+import com.ilhmarrw.news.presentation.screen.categories.labelRes
 import kotlinx.serialization.Serializable
 
 @Serializable data object CategoriesRoute : NavKey

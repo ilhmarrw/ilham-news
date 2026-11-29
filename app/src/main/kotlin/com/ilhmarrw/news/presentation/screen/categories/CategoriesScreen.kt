@@ -1,4 +1,4 @@
-package com.ilhmarrw.news.presentation.categories
+package com.ilhmarrw.news.presentation.screen.categories
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
