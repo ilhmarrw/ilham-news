@@ -17,12 +17,9 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -32,13 +29,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.ilhmarrw.news.R
 import com.ilhmarrw.news.domain.model.Category
+import com.ilhmarrw.news.presentation.common.AppScaffold
 
 const val CATEGORY_GRID_TAG = "category_grid"
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CategoriesScreen(onCategoryClick: (Category) -> Unit) {
-  Scaffold(topBar = { TopAppBar(title = { Text(stringResource(R.string.app_name)) }) }) { padding ->
+  AppScaffold(title = stringResource(R.string.app_name)) { padding ->
     LazyVerticalGrid(
       columns = GridCells.Fixed(2),
       modifier = Modifier.fillMaxSize().padding(padding).testTag(CATEGORY_GRID_TAG),

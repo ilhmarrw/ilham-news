@@ -9,4 +9,24 @@
     <string name="category_health">Health</string>
     <string name="category_sports">Sports</string>
     <string name="category_entertainment">Entertainment</string>
+
+    <string name="back">Back</string>
+    <string name="retry">Retry</string>
+    <string name="clear_search">Clear search</string>
+    <string name="search_sources">Search sources</string>
+    <string name="no_results">No results for \"%1$s\"</string>
+    <string name="no_sources">No sources in this category</string>
+
+    <string name="error_no_connection_title">No internet connection</string>
+    <string name="error_no_connection_message">Check your connection and try again.</string>
+    <string name="error_invalid_key_title">NewsAPI key missing or invalid</string>
+    <string name="error_invalid_key_message">Add newsApiKey=YOUR_KEY to local.properties and rebuild the app. Get a free key at newsapi.org.</string>
+    <string name="error_rate_limited_title">Daily request limit reached</string>
+    <string name="error_rate_limited_message">The free NewsAPI plan allows 100 requests a day. Try again later.</string>
+    <string name="error_unknown_title">Something went wrong</string>
+    <string name="error_unknown_message">Please try again.</string>
+
+    <string name="banner_offline">You\'re offline. Showing saved results.</string>
+    <string name="banner_rate_limited">Request limit reached. Showing saved results.</string>
+    <string name="banner_refresh_failed">Couldn\'t refresh. Showing saved results.</string>
 </resources>

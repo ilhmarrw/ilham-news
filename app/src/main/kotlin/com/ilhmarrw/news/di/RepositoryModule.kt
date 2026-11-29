@@ -1,0 +1,14 @@
+package com.ilhmarrw.news.di
+
+import com.ilhmarrw.news.data.repository.SourceRepositoryImpl
+import com.ilhmarrw.news.domain.repository.SourceRepository
+import dagger.Binds
+import dagger.Module
+import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
+
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class RepositoryModule {
+  @Binds abstract fun bindSourceRepository(impl: SourceRepositoryImpl): SourceRepository
+}

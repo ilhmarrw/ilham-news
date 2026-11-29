@@ -42,13 +42,15 @@ object NetworkModule {
 
   @Provides
   @Singleton
-  fun provideRetrofit(client: OkHttpClient): Retrofit = Retrofit.Builder()
-    .baseUrl(BASE_URL)
-    .client(client)
-    .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
-    .build()
+  fun provideRetrofit(client: OkHttpClient): Retrofit = createRetrofit(BASE_URL, client)
 
   @Provides
   @Singleton
   fun provideNewsApi(retrofit: Retrofit): NewsApi = retrofit.create(NewsApi::class.java)
 }
+
+internal fun createRetrofit(baseUrl: String, client: OkHttpClient): Retrofit = Retrofit.Builder()
+  .baseUrl(baseUrl)
+  .client(client)
+  .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
+  .build()
