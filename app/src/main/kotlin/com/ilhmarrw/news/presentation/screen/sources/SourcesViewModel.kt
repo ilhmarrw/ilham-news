@@ -3,6 +3,8 @@ package com.ilhmarrw.news.presentation.screen.sources
 import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
+import com.ilhmarrw.news.core.NetworkMonitor
+import com.ilhmarrw.news.core.reconnects
 import com.ilhmarrw.news.domain.model.Category
 import com.ilhmarrw.news.domain.model.Source
 import com.ilhmarrw.news.domain.usecase.GetSourcesUseCase
@@ -23,7 +25,11 @@ data class SourcesUiState(val query: String = "")
 @HiltViewModel(assistedFactory = SourcesViewModel.Factory::class)
 class SourcesViewModel
 @AssistedInject
-constructor(@Assisted category: Category, getSources: GetSourcesUseCase) :
+constructor(
+  @Assisted category: Category,
+  getSources: GetSourcesUseCase,
+  networkMonitor: NetworkMonitor,
+) :
   BaseViewModel<SourcesUiState, Nothing>(SourcesUiState()) {
 
   val sources: Flow<PagingData<Source>> =
@@ -32,6 +38,8 @@ constructor(@Assisted category: Category, getSources: GetSourcesUseCase) :
       .searchQueries()
       .flatMapLatest { getSources(category, it) }
       .cachedIn(viewModelScope)
+
+  val reconnects: Flow<Unit> = networkMonitor.isOnline.reconnects()
 
   fun onQueryChange(query: String) = setState { copy(query = query) }
 

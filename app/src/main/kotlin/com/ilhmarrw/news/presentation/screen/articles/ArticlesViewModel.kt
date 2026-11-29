@@ -5,6 +5,8 @@ import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
 import com.ilhmarrw.news.R
+import com.ilhmarrw.news.core.NetworkMonitor
+import com.ilhmarrw.news.core.reconnects
 import com.ilhmarrw.news.domain.model.Article
 import com.ilhmarrw.news.domain.usecase.GetArticlesUseCase
 import com.ilhmarrw.news.presentation.base.BaseViewModel
@@ -30,7 +32,11 @@ sealed interface ArticlesEvent {
 @HiltViewModel(assistedFactory = ArticlesViewModel.Factory::class)
 class ArticlesViewModel
 @AssistedInject
-constructor(@Assisted sourceId: String, getArticles: GetArticlesUseCase) :
+constructor(
+  @Assisted sourceId: String,
+  getArticles: GetArticlesUseCase,
+  networkMonitor: NetworkMonitor,
+) :
   BaseViewModel<ArticlesUiState, ArticlesEvent>(ArticlesUiState()) {
 
   val articles: Flow<PagingData<Article>> =
@@ -39,6 +45,8 @@ constructor(@Assisted sourceId: String, getArticles: GetArticlesUseCase) :
       .searchQueries()
       .flatMapLatest { getArticles(sourceId, it) }
       .cachedIn(viewModelScope)
+
+  val reconnects: Flow<Unit> = networkMonitor.isOnline.reconnects()
 
   fun onQueryChange(query: String) = setState { copy(query = query) }
 

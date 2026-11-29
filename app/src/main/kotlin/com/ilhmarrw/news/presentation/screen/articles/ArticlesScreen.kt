@@ -18,6 +18,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
@@ -59,6 +60,7 @@ fun ArticlesRoute(
       creationCallback = { it.create(sourceId) }
     )
   val articles = viewModel.articles.collectAsLazyPagingItems()
+  LaunchedEffect(viewModel) { viewModel.reconnects.collect { articles.retry() } }
   val snackbar = remember { SnackbarHostState() }
   val resources = LocalResources.current
   val scope = rememberCoroutineScope()

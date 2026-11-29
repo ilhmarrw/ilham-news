@@ -1,5 +1,7 @@
 package com.ilhmarrw.news.di
 
+import com.ilhmarrw.news.core.ConnectivityNetworkMonitor
+import com.ilhmarrw.news.core.NetworkMonitor
 import com.ilhmarrw.news.data.repository.ArticleRepositoryImpl
 import com.ilhmarrw.news.data.repository.SourceRepositoryImpl
 import com.ilhmarrw.news.domain.repository.ArticleRepository
@@ -15,4 +17,6 @@ abstract class RepositoryModule {
   @Binds abstract fun bindSourceRepository(impl: SourceRepositoryImpl): SourceRepository
 
   @Binds abstract fun bindArticleRepository(impl: ArticleRepositoryImpl): ArticleRepository
+
+  @Binds abstract fun bindNetworkMonitor(impl: ConnectivityNetworkMonitor): NetworkMonitor
 }

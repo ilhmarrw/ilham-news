@@ -2,6 +2,7 @@ package com.ilhmarrw.news.presentation.screen.articles
 
 import androidx.paging.PagingData
 import com.ilhmarrw.news.R
+import com.ilhmarrw.news.core.FakeNetworkMonitor
 import com.ilhmarrw.news.domain.model.Article
 import com.ilhmarrw.news.domain.repository.ArticleRepository
 import com.ilhmarrw.news.domain.usecase.GetArticlesUseCase
@@ -72,7 +73,7 @@ class ArticlesViewModelTest {
   }
 
   private fun TestScope.viewModel(): ArticlesViewModel {
-    val vm = ArticlesViewModel("bbc-news", GetArticlesUseCase(repository))
+    val vm = ArticlesViewModel("bbc-news", GetArticlesUseCase(repository), FakeNetworkMonitor())
     backgroundScope.launch { vm.articles.collect {} }
     runCurrent()
     return vm

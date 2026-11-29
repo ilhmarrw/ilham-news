@@ -1,6 +1,7 @@
 package com.ilhmarrw.news.presentation.screen.sources
 
 import androidx.paging.PagingData
+import com.ilhmarrw.news.core.FakeNetworkMonitor
 import com.ilhmarrw.news.domain.model.Category
 import com.ilhmarrw.news.domain.model.Source
 import com.ilhmarrw.news.domain.repository.SourceRepository
@@ -97,7 +98,7 @@ class SourcesViewModelTest {
   }
 
   private fun TestScope.viewModel(): SourcesViewModel {
-    val vm = SourcesViewModel(Category.Technology, GetSourcesUseCase(repository))
+    val vm = SourcesViewModel(Category.Technology, GetSourcesUseCase(repository), FakeNetworkMonitor())
     backgroundScope.launch { vm.sources.collect {} }
     runCurrent()
     return vm
