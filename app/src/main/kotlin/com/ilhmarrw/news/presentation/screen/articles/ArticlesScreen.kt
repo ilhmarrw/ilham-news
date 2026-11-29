@@ -34,9 +34,13 @@ import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.paging.compose.itemKey
 import coil3.compose.AsyncImage
+import coil3.compose.LocalPlatformContext
+import coil3.request.ImageRequest
+import coil3.request.crossfade
 import com.ilhmarrw.news.R
 import com.ilhmarrw.news.domain.model.Article
 import com.ilhmarrw.news.presentation.base.ScreenHost
+import com.ilhmarrw.news.presentation.common.AnimatedListContent
 import com.ilhmarrw.news.presentation.common.AppScaffold
 import com.ilhmarrw.news.presentation.common.AppendFooter
 import com.ilhmarrw.news.presentation.common.CachedResultsBanner
@@ -102,19 +106,24 @@ fun ArticlesScreen(
     Column(Modifier.fillMaxSize().padding(padding)) {
       SearchField(state.query, onQueryChange, placeholder = stringResource(R.string.search_articles))
 
-      when (val content = listContent(articles.loadState, articles.itemCount, state.query.trim())) {
-        ListContent.Loading -> LoadingView()
-        is ListContent.Error -> ErrorMessage(content, onRetry = articles::retry)
-        is ListContent.Empty -> EmptyMessage(content.query, stringResource(R.string.no_articles))
-        is ListContent.Items -> {
-          content.cachedBecause?.let { CachedResultsBanner(it) }
-          // Pull to refresh always goes to the network, ignoring the 15-minute cache.
-          PullToRefreshBox(
-            isRefreshing = articles.loadState.mediator?.refresh is LoadState.Loading,
-            onRefresh = articles::refresh,
-          ) {
-            ArticleList(articles, onArticleClick)
-          }
+      AnimatedListContent(
+        listContent(articles.loadState, articles.itemCount, state.query.trim())
+      ) { content ->
+        when (content) {
+          ListContent.Loading -> LoadingView()
+          is ListContent.Error -> ErrorMessage(content, onRetry = articles::retry)
+          is ListContent.Empty -> EmptyMessage(content.query, stringResource(R.string.no_articles))
+          is ListContent.Items ->
+            Column {
+              CachedResultsBanner(content.cachedBecause)
+              // Pull to refresh always goes to the network, ignoring the 15-minute cache.
+              PullToRefreshBox(
+                isRefreshing = articles.loadState.mediator?.refresh is LoadState.Loading,
+                onRefresh = articles::refresh,
+              ) {
+                ArticleList(articles, onArticleClick)
+              }
+            }
         }
       }
     }
@@ -172,7 +181,11 @@ private fun ArticleCard(article: Article, onClick: () -> Unit) {
       }
       if (article.imageUrl != null) {
         AsyncImage(
-          model = article.imageUrl,
+          model =
+            ImageRequest.Builder(LocalPlatformContext.current)
+              .data(article.imageUrl)
+              .crossfade(true)
+              .build(),
           contentDescription = null,
           contentScale = ContentScale.Crop,
           modifier = Modifier.size(88.dp).clip(MaterialTheme.shapes.small),

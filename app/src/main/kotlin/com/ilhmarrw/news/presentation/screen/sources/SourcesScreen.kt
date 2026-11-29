@@ -27,6 +27,7 @@ import com.ilhmarrw.news.R
 import com.ilhmarrw.news.domain.model.Category
 import com.ilhmarrw.news.domain.model.Source
 import com.ilhmarrw.news.presentation.base.ScreenHost
+import com.ilhmarrw.news.presentation.common.AnimatedListContent
 import com.ilhmarrw.news.presentation.common.AppScaffold
 import com.ilhmarrw.news.presentation.common.CachedResultsBanner
 import com.ilhmarrw.news.presentation.common.EmptyMessage
@@ -71,13 +72,18 @@ fun SourcesScreen(
     Column(Modifier.fillMaxSize().padding(padding)) {
       SearchField(state.query, onQueryChange, placeholder = stringResource(R.string.search_sources))
 
-      when (val content = listContent(sources.loadState, sources.itemCount, state.query.trim())) {
-        ListContent.Loading -> LoadingView()
-        is ListContent.Error -> ErrorMessage(content, onRetry = sources::retry)
-        is ListContent.Empty -> EmptyMessage(content.query, stringResource(R.string.no_sources))
-        is ListContent.Items -> {
-          content.cachedBecause?.let { CachedResultsBanner(it) }
-          SourceList(sources, onSourceClick)
+      AnimatedListContent(
+        listContent(sources.loadState, sources.itemCount, state.query.trim())
+      ) { content ->
+        when (content) {
+          ListContent.Loading -> LoadingView()
+          is ListContent.Error -> ErrorMessage(content, onRetry = sources::retry)
+          is ListContent.Empty -> EmptyMessage(content.query, stringResource(R.string.no_sources))
+          is ListContent.Items ->
+            Column {
+              CachedResultsBanner(content.cachedBecause)
+              SourceList(sources, onSourceClick)
+            }
         }
       }
     }

@@ -1,6 +1,13 @@
 package com.ilhmarrw.news.presentation.common
 
 import androidx.annotation.StringRes
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -13,6 +20,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -68,15 +79,48 @@ fun ErrorMessage(content: ListContent.Error, onRetry: () -> Unit, modifier: Modi
   )
 }
 
+/**
+ * Crossfades between Loading, Error, Empty and Items. Keyed by kind, not value: a new
+ * `cachedBecause` or query must not re-run the fade and drop the list's scroll position.
+ */
 @Composable
-fun CachedResultsBanner(error: NewsError, modifier: Modifier = Modifier) {
-  Surface(color = MaterialTheme.colorScheme.secondaryContainer, modifier = modifier.fillMaxWidth()) {
-    Text(
-      stringResource(error.bannerRes),
-      modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-      style = MaterialTheme.typography.bodySmall,
-      color = MaterialTheme.colorScheme.onSecondaryContainer,
-    )
+fun AnimatedListContent(
+  content: ListContent,
+  modifier: Modifier = Modifier,
+  body: @Composable (ListContent) -> Unit,
+) {
+  AnimatedContent(
+    targetState = content,
+    modifier = modifier,
+    transitionSpec = { fadeIn() togetherWith fadeOut() },
+    contentKey = { it::class },
+    label = "listContent",
+  ) {
+    body(it)
+  }
+}
+
+/** Slides in when a refresh fails over a cached list, and out once it succeeds (e.g. back online). */
+@Composable
+fun CachedResultsBanner(error: NewsError?, modifier: Modifier = Modifier) {
+  // `error` is already null while the banner animates out; keep the last one so its text stays.
+  var shown by remember { mutableStateOf(error) }
+  if (error != null) shown = error
+
+  AnimatedVisibility(
+    visible = error != null,
+    modifier = modifier,
+    enter = expandVertically() + fadeIn(),
+    exit = shrinkVertically() + fadeOut(),
+  ) {
+    Surface(color = MaterialTheme.colorScheme.secondaryContainer, modifier = Modifier.fillMaxWidth()) {
+      Text(
+        stringResource((shown ?: NewsError.Unknown).bannerRes),
+        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSecondaryContainer,
+      )
+    }
   }
 }
 
