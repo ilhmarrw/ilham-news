@@ -17,8 +17,11 @@ import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 
 data class ArticlesUiState(val query: String = "")
 
@@ -46,14 +49,20 @@ constructor(
       .flatMapLatest { getArticles(sourceId, it) }
       .cachedIn(viewModelScope)
 
-  val reconnects: Flow<Unit> = networkMonitor.isOnline.reconnects()
+  private val isOnline: StateFlow<Boolean> =
+    networkMonitor.isOnline.stateIn(viewModelScope, SharingStarted.Eagerly, initialValue = true)
+
+  val reconnects: Flow<Unit> = isOnline.reconnects()
 
   fun onQueryChange(query: String) = setState { copy(query = query) }
 
   fun onArticleClick(article: Article) {
     sendEvent(
-      if (article.canOpen) ArticlesEvent.NavigateToReader(article.url)
-      else ArticlesEvent.ShowError(R.string.error_article_unavailable)
+      when {
+        !article.canOpen -> ArticlesEvent.ShowError(R.string.error_article_unavailable)
+        !isOnline.value -> ArticlesEvent.ShowError(R.string.error_article_offline)
+        else -> ArticlesEvent.NavigateToReader(article.url)
+      }
     )
   }
 

@@ -20,6 +20,7 @@
     <string name="no_articles">No articles from this source</string>
     <string name="load_more_failed">Couldn\'t load more</string>
     <string name="error_article_unavailable">This article can\'t be opened.</string>
+    <string name="error_article_offline">You\'re offline. Articles need a connection to open.</string>
 
     <string name="no_app_to_open">No app can open this link.</string>
     <string name="reader_error_title">Couldn\'t load the article</string>

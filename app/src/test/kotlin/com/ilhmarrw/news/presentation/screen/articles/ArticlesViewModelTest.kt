@@ -62,6 +62,27 @@ class ArticlesViewModelTest {
   }
 
   @Test
+  fun offlineTapShowsAnErrorInsteadOfOpeningTheReader() = runTest(dispatcher) {
+    val vm = viewModel(online = false)
+
+    vm.onArticleClick(article(url = "https://www.bbc.com/news/1"))
+
+    assertEquals(ArticlesEvent.ShowError(R.string.error_article_offline), vm.events.first())
+  }
+
+  @Test
+  fun backOnlineTapOpensTheReader() = runTest(dispatcher) {
+    val network = FakeNetworkMonitor(online = false)
+    val vm = viewModel(network)
+    network.isOnline.value = true
+    runCurrent()
+
+    vm.onArticleClick(article(url = "https://www.bbc.com/news/1"))
+
+    assertEquals(ArticlesEvent.NavigateToReader("https://www.bbc.com/news/1"), vm.events.first())
+  }
+
+  @Test
   fun searchReachesTheRepositoryNormalized() = runTest(dispatcher) {
     val vm = viewModel()
 
@@ -72,8 +93,10 @@ class ArticlesViewModelTest {
     assertEquals(listOf("", "ai news"), repository.queries)
   }
 
-  private fun TestScope.viewModel(): ArticlesViewModel {
-    val vm = ArticlesViewModel("bbc-news", GetArticlesUseCase(repository), FakeNetworkMonitor())
+  private fun TestScope.viewModel(online: Boolean = true) = viewModel(FakeNetworkMonitor(online))
+
+  private fun TestScope.viewModel(network: FakeNetworkMonitor): ArticlesViewModel {
+    val vm = ArticlesViewModel("bbc-news", GetArticlesUseCase(repository), network)
     backgroundScope.launch { vm.articles.collect {} }
     runCurrent()
     return vm
