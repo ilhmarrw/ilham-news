@@ -8,24 +8,14 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Clear
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -38,15 +28,16 @@ import com.ilhmarrw.news.domain.model.Source
 import com.ilhmarrw.news.presentation.base.ScreenHost
 import com.ilhmarrw.news.presentation.common.AppScaffold
 import com.ilhmarrw.news.presentation.common.CachedResultsBanner
+import com.ilhmarrw.news.presentation.common.EmptyMessage
 import com.ilhmarrw.news.presentation.common.ErrorMessage
-import com.ilhmarrw.news.presentation.common.FullScreenMessage
 import com.ilhmarrw.news.presentation.common.ListContent
 import com.ilhmarrw.news.presentation.common.LoadingView
+import com.ilhmarrw.news.presentation.common.SearchField
 import com.ilhmarrw.news.presentation.common.listContent
 import com.ilhmarrw.news.presentation.screen.categories.labelRes
 
 @Composable
-fun SourcesRoute(category: Category, onBack: () -> Unit) {
+fun SourcesRoute(category: Category, onSourceClick: (Source) -> Unit, onBack: () -> Unit) {
   val viewModel =
     hiltViewModel<SourcesViewModel, SourcesViewModel.Factory>(
       creationCallback = { it.create(category) }
@@ -59,6 +50,7 @@ fun SourcesRoute(category: Category, onBack: () -> Unit) {
       state = state,
       sources = sources,
       onQueryChange = viewModel::onQueryChange,
+      onSourceClick = onSourceClick,
       onBack = onBack,
     )
   }
@@ -70,19 +62,20 @@ fun SourcesScreen(
   state: SourcesUiState,
   sources: LazyPagingItems<Source>,
   onQueryChange: (String) -> Unit,
+  onSourceClick: (Source) -> Unit,
   onBack: () -> Unit,
 ) {
   AppScaffold(title = stringResource(category.labelRes), onBack = onBack) { padding ->
     Column(Modifier.fillMaxSize().padding(padding)) {
-      SearchField(state.query, onQueryChange)
+      SearchField(state.query, onQueryChange, placeholder = stringResource(R.string.search_sources))
 
       when (val content = listContent(sources.loadState, sources.itemCount, state.query.trim())) {
         ListContent.Loading -> LoadingView()
         is ListContent.Error -> ErrorMessage(content, onRetry = sources::retry)
-        is ListContent.Empty -> EmptyMessage(content.query)
+        is ListContent.Empty -> EmptyMessage(content.query, stringResource(R.string.no_sources))
         is ListContent.Items -> {
           content.cachedBecause?.let { CachedResultsBanner(it) }
-          SourceList(sources)
+          SourceList(sources, onSourceClick)
         }
       }
     }
@@ -90,50 +83,21 @@ fun SourcesScreen(
 }
 
 @Composable
-private fun SearchField(query: String, onQueryChange: (String) -> Unit) {
-  val keyboard = LocalSoftwareKeyboardController.current
-  OutlinedTextField(
-    value = query,
-    onValueChange = onQueryChange,
-    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
-    placeholder = { Text(stringResource(R.string.search_sources)) },
-    leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
-    trailingIcon = {
-      if (query.isNotEmpty()) {
-        IconButton(onClick = { onQueryChange("") }) {
-          Icon(Icons.Default.Clear, contentDescription = stringResource(R.string.clear_search))
-        }
-      }
-    },
-    singleLine = true,
-    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-    keyboardActions = KeyboardActions(onSearch = { keyboard?.hide() }),
-  )
-}
-
-@Composable
-private fun EmptyMessage(query: String) {
-  val title =
-    if (query.isEmpty()) stringResource(R.string.no_sources)
-    else stringResource(R.string.no_results, query)
-  FullScreenMessage(title = title, message = null)
-}
-
-@Composable
-private fun SourceList(sources: LazyPagingItems<Source>) {
+private fun SourceList(sources: LazyPagingItems<Source>, onSourceClick: (Source) -> Unit) {
   LazyColumn(
     contentPadding = PaddingValues(16.dp),
     verticalArrangement = Arrangement.spacedBy(12.dp),
   ) {
     items(count = sources.itemCount, key = sources.itemKey { it.id }) { index ->
-      sources[index]?.let { SourceCard(it) }
+      sources[index]?.let { source -> SourceCard(source, onClick = { onSourceClick(source) }) }
     }
   }
 }
 
 @Composable
-private fun SourceCard(source: Source) {
+private fun SourceCard(source: Source, onClick: () -> Unit) {
   Card(
+    onClick = onClick,
     modifier = Modifier.fillMaxWidth(),
     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
   ) {

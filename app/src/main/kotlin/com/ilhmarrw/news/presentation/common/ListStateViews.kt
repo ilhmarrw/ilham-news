@@ -51,6 +51,13 @@ fun FullScreenMessage(
   }
 }
 
+/** [emptyTitle] when the list itself is empty; "No results for …" when a search found nothing. */
+@Composable
+fun EmptyMessage(query: String, emptyTitle: String, modifier: Modifier = Modifier) {
+  val title = if (query.isEmpty()) emptyTitle else stringResource(R.string.no_results, query)
+  FullScreenMessage(title = title, message = null, modifier = modifier)
+}
+
 @Composable
 fun ErrorMessage(content: ListContent.Error, onRetry: () -> Unit, modifier: Modifier = Modifier) {
   FullScreenMessage(

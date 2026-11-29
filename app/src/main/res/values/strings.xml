@@ -16,6 +16,10 @@
     <string name="search_sources">Search sources</string>
     <string name="no_results">No results for \"%1$s\"</string>
     <string name="no_sources">No sources in this category</string>
+    <string name="search_articles">Search articles</string>
+    <string name="no_articles">No articles from this source</string>
+    <string name="load_more_failed">Couldn\'t load more</string>
+    <string name="error_article_unavailable">This article can\'t be opened.</string>
 
     <string name="error_no_connection_title">No internet connection</string>
     <string name="error_no_connection_message">Check your connection and try again.</string>

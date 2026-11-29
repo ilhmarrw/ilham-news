@@ -2,6 +2,7 @@ package com.ilhmarrw.news.di
 
 import android.content.Context
 import androidx.room.Room
+import com.ilhmarrw.news.data.local.ArticleDao
 import com.ilhmarrw.news.data.local.NewsDatabase
 import com.ilhmarrw.news.data.local.SourceDao
 import dagger.Module
@@ -23,4 +24,6 @@ object DatabaseModule {
       .build()
 
   @Provides fun provideSourceDao(database: NewsDatabase): SourceDao = database.sourceDao()
+
+  @Provides fun provideArticleDao(database: NewsDatabase): ArticleDao = database.articleDao()
 }

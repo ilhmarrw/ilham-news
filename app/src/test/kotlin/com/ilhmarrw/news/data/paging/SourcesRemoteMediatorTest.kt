@@ -10,9 +10,9 @@ import androidx.paging.RemoteMediator.MediatorResult
 import androidx.paging.testing.TestPager
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
+import com.ilhmarrw.news.data.FakeNewsApi
 import com.ilhmarrw.news.data.local.NewsDatabase
 import com.ilhmarrw.news.data.local.SourceEntity
-import com.ilhmarrw.news.data.remote.NewsApi
 import com.ilhmarrw.news.data.remote.dto.SourceDto
 import com.ilhmarrw.news.data.remote.dto.SourcesResponse
 import com.ilhmarrw.news.domain.model.Category
@@ -46,7 +46,7 @@ class SourcesRemoteMediatorTest {
   @Test
   fun refreshReplacesTheCategoryCache() = runTest {
     dao.replaceCategory("technology", listOf(entity("old", "technology")))
-    api.response = { SourcesResponse(listOf(dto("wired"), dto("the-verge"))) }
+    api.sources = { SourcesResponse(listOf(dto("wired"), dto("the-verge"))) }
 
     val result = mediator.load(LoadType.REFRESH, emptyState())
 
@@ -57,7 +57,7 @@ class SourcesRemoteMediatorTest {
   @Test
   fun refreshLeavesOtherCategoriesAlone() = runTest {
     dao.replaceCategory("sports", listOf(entity("espn", "sports")))
-    api.response = { SourcesResponse(listOf(dto("wired"))) }
+    api.sources = { SourcesResponse(listOf(dto("wired"))) }
 
     mediator.load(LoadType.REFRESH, emptyState())
 
@@ -67,7 +67,7 @@ class SourcesRemoteMediatorTest {
   @Test
   fun failedRefreshKeepsTheCache() = runTest {
     dao.replaceCategory("technology", listOf(entity("wired", "technology")))
-    api.response = { throw IOException("offline") }
+    api.sources = { throw IOException("offline") }
 
     val result = mediator.load(LoadType.REFRESH, emptyState())
 
@@ -78,7 +78,7 @@ class SourcesRemoteMediatorTest {
 
   @Test
   fun appendEndsWithoutNetwork() = runTest {
-    api.response = { error("append must not hit the network") }
+    api.sources = { error("append must not hit the network") }
 
     val result = mediator.load(LoadType.APPEND, emptyState())
 
@@ -137,10 +137,4 @@ class SourcesRemoteMediatorTest {
     description: String = "",
     cachedAt: Long = NOW,
   ) = SourceEntity(id, name, description, "", category, "en", "us", cachedAt)
-}
-
-private class FakeNewsApi : NewsApi {
-  var response: () -> SourcesResponse = { SourcesResponse(emptyList()) }
-
-  override suspend fun getSources(category: String) = response()
 }

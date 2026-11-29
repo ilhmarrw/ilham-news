@@ -61,6 +61,7 @@ class SourcesScreenTest {
         state = SourcesUiState(query = query),
         sources = flowOf(data).collectAsLazyPagingItems(),
         onQueryChange = {},
+        onSourceClick = {},
         onBack = {},
       )
     }
