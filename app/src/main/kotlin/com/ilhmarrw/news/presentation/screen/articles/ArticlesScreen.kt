@@ -23,7 +23,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -60,7 +60,7 @@ fun ArticlesRoute(
     )
   val articles = viewModel.articles.collectAsLazyPagingItems()
   val snackbar = remember { SnackbarHostState() }
-  val context = LocalContext.current
+  val resources = LocalResources.current
   val scope = rememberCoroutineScope()
 
   ScreenHost(
@@ -69,7 +69,7 @@ fun ArticlesRoute(
       when (event) {
         is ArticlesEvent.NavigateToReader -> onOpenReader(event.url)
         is ArticlesEvent.ShowError ->
-          scope.launch { snackbar.showSnackbar(context.getString(event.messageRes)) }
+          scope.launch { snackbar.showSnackbar(resources.getString(event.messageRes)) }
       }
     },
   ) { state ->
