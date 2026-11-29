@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">ilham-news</string>
-    <string name="greeting">Hello %1$s!</string>
-    <string name="error_loading">Could not load data</string>
+    <string name="app_name">Ilham News</string>
+
+    <string name="category_general">General</string>
+    <string name="category_business">Business</string>
+    <string name="category_technology">Technology</string>
+    <string name="category_science">Science</string>
+    <string name="category_health">Health</string>
+    <string name="category_sports">Sports</string>
+    <string name="category_entertainment">Entertainment</string>
 </resources>

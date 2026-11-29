@@ -6,15 +6,21 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import com.ilhmarrw.news.domain.model.Category
+import com.ilhmarrw.news.presentation.categories.CategoriesScreen
+import com.ilhmarrw.news.presentation.categories.labelRes
 import kotlinx.serialization.Serializable
 
 @Serializable data object CategoriesRoute : NavKey
+
+@Serializable data class SourcesRoute(val category: Category) : NavKey
 
 @Composable
 fun MainNavigation() {
@@ -32,7 +38,12 @@ fun MainNavigation() {
     entryProvider =
       entryProvider {
         entry<CategoriesRoute> {
-          Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Text("Categories") }
+          CategoriesScreen(onCategoryClick = { backStack.add(SourcesRoute(it)) })
+        }
+        entry<SourcesRoute> { route ->
+          Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            Text(stringResource(route.category.labelRes))
+          }
         }
       },
   )
