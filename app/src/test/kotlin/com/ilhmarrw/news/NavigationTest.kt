@@ -29,7 +29,7 @@ class NavigationTest {
     // The clock stays frozen to the end, which also keeps the Hilt-backed Sources screen from composing.
     compose.mainClock.autoAdvance = false
     compose.onNodeWithText("General").performClick()
-    compose.onNodeWithText("Science").performClick()
+    compose.onNodeWithText("Business").performClick()
 
     assertEquals(listOf(AppRoute.Categories, AppRoute.Sources(Category.General)), backStack.toList())
   }
