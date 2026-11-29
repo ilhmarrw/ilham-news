@@ -51,7 +51,7 @@ import kotlinx.coroutines.launch
 fun ArticlesRoute(
   sourceId: String,
   sourceName: String,
-  onOpenReader: (url: String, title: String) -> Unit,
+  onOpenReader: (url: String) -> Unit,
   onBack: () -> Unit,
 ) {
   val viewModel =
@@ -67,7 +67,7 @@ fun ArticlesRoute(
     viewModel,
     onEvent = { event ->
       when (event) {
-        is ArticlesEvent.NavigateToReader -> onOpenReader(event.url, event.title)
+        is ArticlesEvent.NavigateToReader -> onOpenReader(event.url)
         is ArticlesEvent.ShowError ->
           scope.launch { snackbar.showSnackbar(context.getString(event.messageRes)) }
       }

@@ -21,6 +21,10 @@
     <string name="load_more_failed">Couldn\'t load more</string>
     <string name="error_article_unavailable">This article can\'t be opened.</string>
 
+    <string name="no_app_to_open">No app can open this link.</string>
+    <string name="reader_error_title">Couldn\'t load the article</string>
+    <string name="reader_error_message">Check your connection and try again.</string>
+
     <string name="error_no_connection_title">No internet connection</string>
     <string name="error_no_connection_message">Check your connection and try again.</string>
     <string name="error_invalid_key_title">NewsAPI key missing or invalid</string>

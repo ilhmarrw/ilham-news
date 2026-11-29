@@ -21,7 +21,7 @@ import kotlinx.coroutines.flow.map
 data class ArticlesUiState(val query: String = "")
 
 sealed interface ArticlesEvent {
-  data class NavigateToReader(val url: String, val title: String) : ArticlesEvent
+  data class NavigateToReader(val url: String) : ArticlesEvent
 
   data class ShowError(@StringRes val messageRes: Int) : ArticlesEvent
 }
@@ -44,7 +44,7 @@ constructor(@Assisted sourceId: String, getArticles: GetArticlesUseCase) :
 
   fun onArticleClick(article: Article) {
     sendEvent(
-      if (article.canOpen) ArticlesEvent.NavigateToReader(article.url, article.title)
+      if (article.canOpen) ArticlesEvent.NavigateToReader(article.url)
       else ArticlesEvent.ShowError(R.string.error_article_unavailable)
     )
   }

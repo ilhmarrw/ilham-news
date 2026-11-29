@@ -1,8 +1,6 @@
 package com.ilhmarrw.news
 
-import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
@@ -11,10 +9,9 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.ilhmarrw.news.domain.model.Category
-import com.ilhmarrw.news.presentation.common.AppScaffold
-import com.ilhmarrw.news.presentation.common.FullScreenMessage
 import com.ilhmarrw.news.presentation.screen.articles.ArticlesRoute
 import com.ilhmarrw.news.presentation.screen.categories.CategoriesScreen
+import com.ilhmarrw.news.presentation.screen.reader.ReaderRoute
 import com.ilhmarrw.news.presentation.screen.sources.SourcesRoute
 import kotlinx.serialization.Serializable
 
@@ -27,7 +24,7 @@ sealed interface AppRoute : NavKey {
   // sourceName travels with the route so the title shows before anything loads.
   @Serializable data class Articles(val sourceId: String, val sourceName: String) : AppRoute
 
-  @Serializable data class Reader(val url: String, val title: String) : AppRoute
+  @Serializable data class Reader(val url: String) : AppRoute
 }
 
 // NavDisplay keeps the old screen clickable during the transition; a second tap would push
@@ -69,15 +66,12 @@ fun MainNavigation(backStack: NavBackStack<NavKey> = rememberNavBackStack(AppRou
           ArticlesRoute(
             sourceId = route.sourceId,
             sourceName = route.sourceName,
-            onOpenReader = { url, title -> backStack.navigate(from = route, to = AppRoute.Reader(url, title)) },
+            onOpenReader = { backStack.navigate(from = route, to = AppRoute.Reader(it)) },
             onBack = { backStack.back(from = route) },
           )
         }
-        // Placeholder until the WebView reader (step 5).
         entry<AppRoute.Reader> { route ->
-          AppScaffold(title = route.title, onBack = { backStack.back(from = route) }) { padding ->
-            FullScreenMessage(title = route.title, message = route.url, modifier = Modifier.padding(padding))
-          }
+          ReaderRoute(url = route.url, onBack = { backStack.back(from = route) })
         }
       },
   )

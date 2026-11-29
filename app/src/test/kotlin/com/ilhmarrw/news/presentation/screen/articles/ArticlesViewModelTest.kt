@@ -39,10 +39,7 @@ class ArticlesViewModelTest {
 
     vm.onArticleClick(article(url = "https://www.bbc.com/news/1"))
 
-    assertEquals(
-      ArticlesEvent.NavigateToReader("https://www.bbc.com/news/1", "Story"),
-      vm.events.first(),
-    )
+    assertEquals(ArticlesEvent.NavigateToReader("https://www.bbc.com/news/1"), vm.events.first())
   }
 
   @Test
