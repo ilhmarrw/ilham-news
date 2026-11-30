@@ -1,12 +1,14 @@
 package com.ilhmarrw.news.presentation.screen.sources
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -18,8 +20,11 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Devices
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.paging.PagingData
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.paging.compose.itemKey
@@ -37,6 +42,8 @@ import com.ilhmarrw.news.presentation.common.LoadingView
 import com.ilhmarrw.news.presentation.common.SearchField
 import com.ilhmarrw.news.presentation.common.listContent
 import com.ilhmarrw.news.presentation.screen.categories.labelRes
+import com.ilhmarrw.news.presentation.theme.AppTheme
+import kotlinx.coroutines.flow.flowOf
 
 @Composable
 fun SourcesRoute(category: Category, onSourceClick: (Source) -> Unit, onBack: () -> Unit) {
@@ -139,3 +146,53 @@ private fun InfoChip(text: String) {
     )
   }
 }
+
+private fun previewSource(id: String) =
+    Source(
+      id = "source-$id",
+      name = "Source $id",
+      description = "Short description for source $id.",
+      url = "https://example.com",
+      language = "en",
+      country = "us",
+    )
+
+
+@Preview(showSystemUi = true)
+@Preview(showSystemUi = true, device = Devices.TABLET)
+@Composable
+private fun SourcesScreenPreview() {
+  val sources = List(5) { previewSource("$it") }
+  AppTheme {
+    SourcesScreen(
+      category = Category.Technology,
+      state = SourcesUiState(),
+      sources = flowOf(PagingData.from(sources)).collectAsLazyPagingItems(),
+      onQueryChange = {},
+      onSourceClick = {},
+      onBack = {},
+    )
+  }
+}
+
+@Preview
+@Composable
+private fun SourceCardPreview() {
+  val source = Source(
+    id = "source-dummy",
+    name = "Source Dummy",
+    description = "Short description for source dummy.",
+    url = "https://example.com",
+    language = "en",
+    country = "us",
+  )
+  AppTheme { Box(Modifier.width(400.dp)) { SourceCard (source, onClick = {}) } }
+}
+
+@Preview
+@Composable
+private fun InfoChipPreview() {
+  AppTheme { Box(Modifier.width(200.dp)) { InfoChip("INFO") } }
+}
+
+
